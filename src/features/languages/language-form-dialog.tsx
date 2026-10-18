@@ -18,15 +18,9 @@ import {
   useCreateLanguage,
   useUpdateLanguage,
   type Language,
-  type UpdateLanguageInput,
 } from './use-languages';
 
 type FormValues = LanguageFormValues;
-
-/** The generated SDK types nullable strings as `string | {}`; narrow safely. */
-function asText(value: unknown): string {
-  return typeof value === 'string' ? value : '';
-}
 
 export function LanguageFormDialog({
   editing,
@@ -50,7 +44,7 @@ export function LanguageFormDialog({
       : {
           code: editing.code,
           name: editing.name,
-          nativeName: asText(editing.nativeName),
+          nativeName: editing.nativeName ?? '',
           displayOrder: editing.displayOrder,
           isActive: editing.isActive,
         },
@@ -71,14 +65,12 @@ export function LanguageFormDialog({
       : update.mutateAsync({
           id: editing.id,
           revision: editing.revision,
-          // The generated SDK types nullable strings loosely (backend Swagger
-          // annotation quirk); the runtime contract accepts string | null.
           body: {
             name: values.name.trim(),
             nativeName,
             displayOrder: values.displayOrder,
             isActive: values.isActive,
-          } as unknown as UpdateLanguageInput,
+          },
         });
     void run.then(onClose).catch(() => undefined);
   });

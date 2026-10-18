@@ -72,9 +72,7 @@ export function LanguagesView() {
               <TR key={lang.id}>
                 <TD className="font-mono">{lang.code}</TD>
                 <TD>{lang.name}</TD>
-                <TD className="text-neutral-500">
-                  {typeof lang.nativeName === 'string' ? lang.nativeName : '—'}
-                </TD>
+                <TD className="text-neutral-500">{lang.nativeName ?? '—'}</TD>
                 <TD>{lang.displayOrder}</TD>
                 <TD>
                   <Badge active={lang.isActive}>

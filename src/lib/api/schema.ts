@@ -1677,7 +1677,10 @@ export interface components {
             displayName?: string;
         };
         LogoutDto: {
-            /** @description Detach sessions for this device only. */
+            /**
+             * Format: uuid
+             * @description Detach sessions for this device only.
+             */
             deviceId?: string;
         };
         RequestAccountDeletionDto: {
@@ -1689,7 +1692,7 @@ export interface components {
             id: string;
             status: string;
             requestedAt: string;
-            scheduledFor: Record<string, never> | null;
+            scheduledFor: string | null;
         };
         AccountDeletionStatusDto: {
             /** @description The active deletion request, or null when none is pending. */
@@ -1700,7 +1703,7 @@ export interface components {
             themeIds: string[];
             moodIds: string[];
             /** @description When the reader first completed preference selection. */
-            configuredAt: Record<string, never> | null;
+            configuredAt: string | null;
         };
         UpdatePreferencesDto: {
             /** @description Preferred genre ids, in rank order. Replaces the current set. */
@@ -1711,7 +1714,7 @@ export interface components {
             moodIds?: string[];
         };
         ReaderSettingsDto: {
-            fontFamily: Record<string, never> | null;
+            fontFamily: string | null;
             fontSize: number;
             lineHeight: number;
             marginHorizontal: number;
@@ -1724,7 +1727,7 @@ export interface components {
             revision: number;
         };
         UpdateReaderSettingsDto: {
-            fontFamily?: Record<string, never> | null;
+            fontFamily?: string | null;
             /** @description Font scale. */
             fontSize?: number;
             lineHeight?: number;
@@ -1755,11 +1758,11 @@ export interface components {
             id: string;
             slug: string;
             title: string;
-            subtitle: Record<string, never> | null;
+            subtitle: string | null;
             authors: components["schemas"]["BookPersonRefDto"][];
-            coverUrl: Record<string, never> | null;
+            coverUrl: string | null;
             readingLanguageId: string;
-            publishedAt: Record<string, never> | null;
+            publishedAt: string | null;
         };
         HomeSectionBlockDto: {
             key: string;
@@ -1775,7 +1778,7 @@ export interface components {
         ContinueReadingItemDto: {
             book: components["schemas"]["BookSummaryDto"];
             progressPercentage: number;
-            lastReadAt: Record<string, never> | null;
+            lastReadAt: string | null;
         };
         HomeResponseDto: {
             sections: components["schemas"]["HomeSectionBlockDto"][];
@@ -1804,13 +1807,13 @@ export interface components {
         BookAccessStateDto: {
             canRead: boolean;
             /** @description Reason code when canRead is false (e.g. LOGIN_REQUIRED). */
-            reason: Record<string, never> | null;
+            reason: string | null;
             previewAvailable: boolean;
         };
         BookReadingStateDto: {
-            libraryStatus: Record<string, never> | null;
-            progressPercentage: Record<string, never> | null;
-            lastReadAt: Record<string, never> | null;
+            libraryStatus: string | null;
+            progressPercentage: number | null;
+            lastReadAt: string | null;
         };
         BookDetailDto: {
             id: string;
@@ -1839,21 +1842,21 @@ export interface components {
         BookPreviewDto: {
             bookId: string;
             enabled: boolean;
-            mode: Record<string, never> | null;
-            percentage: Record<string, never> | null;
+            mode: string | null;
+            percentage: number | null;
             sampleAvailable: boolean;
         };
         PreviewAccessDto: {
             url: string;
             expiresAt: string;
             mode: string;
-            percentage: Record<string, never> | null;
+            percentage: number | null;
         };
         PublicGenreDto: {
             id: string;
             slug: string;
             name: string;
-            description: Record<string, never> | null;
+            description: string | null;
             displayOrder: number;
             /** @description Number of published books in this genre. */
             bookCount: number;
@@ -1864,10 +1867,10 @@ export interface components {
         PublicPersonDto: {
             id: string;
             name: string;
-            sortName: Record<string, never> | null;
+            sortName: string | null;
             slug: string;
-            bio: Record<string, never> | null;
-            website: Record<string, never> | null;
+            bio: string | null;
+            website: string | null;
         };
         PublicPersonListPageDto: {
             number: number;
@@ -1883,7 +1886,7 @@ export interface components {
             id: string;
             code: string;
             name: string;
-            nativeName: Record<string, never> | null;
+            nativeName: string | null;
             displayOrder: number;
         };
         PublicLanguageListResponseDto: {
@@ -1893,8 +1896,8 @@ export interface components {
             id: string;
             slug: string;
             title: string;
-            subtitle: Record<string, never> | null;
-            coverUrl: Record<string, never> | null;
+            subtitle: string | null;
+            coverUrl: string | null;
             authors: Record<string, never>[];
         };
         SearchPersonDto: {
@@ -1933,26 +1936,28 @@ export interface components {
             /** @description ISO-8601 UTC expiry of the signed URL. */
             expiresAt: string;
             /** @description Last non-stale reading locator for resume, if any. */
-            resumeLocator: Record<string, never> | null;
+            resumeLocator: {
+                [key: string]: unknown;
+            } | null;
         };
         AccessStatusDto: {
             canRead: boolean;
-            reason: Record<string, never> | null;
+            reason: string | null;
             /** @description Active version label when readable. */
-            currentVersion: Record<string, never> | null;
+            currentVersion: string | null;
         };
         LibraryProgressDto: {
-            percentage: Record<string, never> | null;
-            lastReadAt: Record<string, never> | null;
+            percentage: number | null;
+            lastReadAt: string | null;
         };
         LibraryItemDto: {
             book: Record<string, never>;
             /** @enum {string} */
             status: "SAVED" | "READING" | "FINISHED";
             savedAt: string;
-            startedAt: Record<string, never> | null;
-            finishedAt: Record<string, never> | null;
-            lastOpenedAt: Record<string, never> | null;
+            startedAt: string | null;
+            finishedAt: string | null;
+            lastOpenedAt: string | null;
             progress: components["schemas"]["LibraryProgressDto"] | null;
         };
         LibraryPageDto: {
@@ -1981,13 +1986,15 @@ export interface components {
         };
         ReadingProgressItemDto: {
             bookId: string;
-            locator: Record<string, never>;
+            locator: {
+                [key: string]: unknown;
+            };
             percentage: number;
             bookVersion: string;
-            chapterTocId: Record<string, never> | null;
+            chapterTocId: string | null;
             locatorStale: boolean;
-            lastReadAt: Record<string, never> | null;
-            completedAt: Record<string, never> | null;
+            lastReadAt: string | null;
+            completedAt: string | null;
             updatedAt: string;
             book: Record<string, never>;
         };
@@ -2003,18 +2010,22 @@ export interface components {
         };
         ReadingProgressDto: {
             bookId: string;
-            locator: Record<string, never>;
+            locator: {
+                [key: string]: unknown;
+            };
             percentage: number;
             bookVersion: string;
-            chapterTocId: Record<string, never> | null;
+            chapterTocId: string | null;
             locatorStale: boolean;
-            lastReadAt: Record<string, never> | null;
-            completedAt: Record<string, never> | null;
+            lastReadAt: string | null;
+            completedAt: string | null;
             updatedAt: string;
         };
         UpsertProgressDto: {
             /** @description Validated Readium locator. */
-            locator: Record<string, never>;
+            locator: {
+                [key: string]: unknown;
+            };
             percentage: number;
             /** @description Publication version label the locator belongs to. */
             bookVersion: string;
@@ -2025,8 +2036,10 @@ export interface components {
             id: string;
             bookId: string;
             bookVersionId: string;
-            locator: Record<string, never>;
-            label: Record<string, never> | null;
+            locator: {
+                [key: string]: unknown;
+            };
+            label: string | null;
             locatorStale: boolean;
             revision: number;
             createdAt: string;
@@ -2044,19 +2057,23 @@ export interface components {
         };
         CreateBookmarkDto: {
             /** @description Validated Readium locator. */
-            locator: Record<string, never>;
+            locator: {
+                [key: string]: unknown;
+            };
             label?: string;
         };
         UpdateBookmarkDto: {
-            label?: Record<string, never> | null;
+            label?: string | null;
         };
         HighlightDto: {
             id: string;
             bookId: string;
             bookVersionId: string;
-            locator: Record<string, never>;
+            locator: {
+                [key: string]: unknown;
+            };
             selectedText: string;
-            style: Record<string, never> | null;
+            style: string | null;
             locatorStale: boolean;
             revision: number;
             createdAt: string;
@@ -2068,30 +2085,35 @@ export interface components {
         };
         CreateHighlightDto: {
             /** @description Validated range locator. */
-            locator: Record<string, never>;
+            locator: {
+                [key: string]: unknown;
+            };
             /** @description Bounded selected text. */
             selectedText: string;
             style?: string;
         };
         UpdateHighlightDto: {
-            style?: Record<string, never> | null;
+            style?: string | null;
             selectedText?: string;
         };
         FeedbackCategoryDto: {
             code: string;
             label: string;
-            description: Record<string, never> | null;
+            description: string | null;
             displayOrder: number;
         };
         FeedbackCategoriesResponseDto: {
             categories: components["schemas"]["FeedbackCategoryDto"][];
         };
         CreateFeedbackDto: {
+            /** Format: uuid */
             bookId: string;
             /** @description Publication version label the locator belongs to. */
             bookVersion: string;
             /** @description Validated Readium locator. */
-            locator: Record<string, never>;
+            locator: {
+                [key: string]: unknown;
+            };
             /** @description Bounded selected source text. */
             selectedText: string;
             /** @enum {string} */
@@ -2113,8 +2135,8 @@ export interface components {
             /** @enum {string} */
             status: "SUBMITTED" | "UNDER_REVIEW" | "ACCEPTED" | "REJECTED" | "FIXED" | "RESOLVED" | "WITHDRAWN";
             selectedText: string;
-            comment: Record<string, never> | null;
-            suggestedCorrection: Record<string, never> | null;
+            comment: string | null;
+            suggestedCorrection: string | null;
             submittedAt: string;
             createdAt: string;
             updatedAt: string;
@@ -2130,11 +2152,11 @@ export interface components {
             page: components["schemas"]["FeedbackListPageDto"];
         };
         FeedbackStatusHistoryEntryDto: {
-            fromStatus: Record<string, never> | null;
+            fromStatus: string | null;
             toStatus: string;
             actorType: string;
-            note: Record<string, never> | null;
-            reason: Record<string, never> | null;
+            note: string | null;
+            reason: string | null;
             createdAt: string;
         };
         FeedbackDetailDto: {
@@ -2145,27 +2167,31 @@ export interface components {
             categoryId: string;
             userId: string;
             selectedText: string;
-            comment: Record<string, never> | null;
+            comment: string | null;
             submittedAt: string;
             revision: number;
             locator: Record<string, never>;
-            suggestedCorrection: Record<string, never> | null;
-            resolutionNote: Record<string, never> | null;
-            fixedInVersionId: Record<string, never> | null;
-            resolvedAt: Record<string, never> | null;
+            suggestedCorrection: string | null;
+            resolutionNote: string | null;
+            fixedInVersionId: string | null;
+            resolvedAt: string | null;
             updatedAt: string;
             history: components["schemas"]["FeedbackHistoryEntryDto"][];
         };
         BooksOverviewDto: {
             total: number;
             /** @description Count keyed by book status. */
-            byStatus: Record<string, never>;
+            byStatus: {
+                [key: string]: number;
+            };
         };
         FeedbackOverviewDto: {
             total: number;
             /** @description SUBMITTED + UNDER_REVIEW awaiting triage. */
             openQueue: number;
-            byStatus: Record<string, never>;
+            byStatus: {
+                [key: string]: number;
+            };
         };
         UsersOverviewDto: {
             total: number;
@@ -2178,7 +2204,9 @@ export interface components {
             /** @description QUEUED + RUNNING + RETRY_SCHEDULED. */
             active: number;
             failed: number;
-            byStatus: Record<string, never>;
+            byStatus: {
+                [key: string]: number;
+            };
         };
         AdminDashboardDto: {
             generatedAt: string;
@@ -2199,10 +2227,17 @@ export interface components {
             originalTitle?: string;
             subtitle?: string;
             description: string;
-            /** @description Source (original) language id. */
+            /**
+             * Format: uuid
+             * @description Source (original) language id.
+             */
             sourceLanguageId: string;
-            /** @description Reading (translated) language id. */
+            /**
+             * Format: uuid
+             * @description Reading (translated) language id.
+             */
             readingLanguageId: string;
+            /** Format: uuid */
             publisherId?: string;
             /** @example 1910-01-01 */
             originalPublicationDate?: string;
@@ -2230,10 +2265,17 @@ export interface components {
             originalTitle?: string;
             subtitle?: string;
             description?: string;
-            /** @description Source (original) language id. */
+            /**
+             * Format: uuid
+             * @description Source (original) language id.
+             */
             sourceLanguageId?: string;
-            /** @description Reading (translated) language id. */
+            /**
+             * Format: uuid
+             * @description Reading (translated) language id.
+             */
             readingLanguageId?: string;
+            /** Format: uuid */
             publisherId?: string;
             /** @example 1910-01-01 */
             originalPublicationDate?: string;
@@ -2260,7 +2302,10 @@ export interface components {
             /** @example 1.0 */
             versionLabel: string;
             changelog?: string;
-            /** @description Source EPUB upload id (should be CLEAN). */
+            /**
+             * Format: uuid
+             * @description Source EPUB upload id (should be CLEAN).
+             */
             sourceUploadId?: string;
         };
         CreateVersionResponseDto: {
@@ -2295,7 +2340,10 @@ export interface components {
             validationResults: components["schemas"]["ValidationResultDto"][];
         };
         TriggerValidationDto: {
-            /** @description Book version to validate. */
+            /**
+             * Format: uuid
+             * @description Book version to validate.
+             */
             versionId: string;
         };
         ValidationRunResponseDto: {
@@ -2322,7 +2370,10 @@ export interface components {
             delivery: string;
         };
         AttachAssetDto: {
-            /** @description A CLEAN (validated) upload to attach. */
+            /**
+             * Format: uuid
+             * @description A CLEAN (validated) upload to attach.
+             */
             uploadId: string;
             /**
              * @example EPUB
@@ -2336,7 +2387,10 @@ export interface components {
             isPrimary: boolean;
         };
         PublishBookDto: {
-            /** @description Version to publish; defaults to the current version. */
+            /**
+             * Format: uuid
+             * @description Version to publish; defaults to the current version.
+             */
             versionId?: string;
         };
         WorkflowResponseDto: {
@@ -2357,13 +2411,17 @@ export interface components {
             configured: boolean;
             enabled: boolean;
             mode: string;
-            percentage: Record<string, never> | null;
-            rangeStartLocator: Record<string, never> | null;
-            rangeEndLocator: Record<string, never> | null;
-            sampleFileId: Record<string, never> | null;
-            bookVersionId: Record<string, never> | null;
+            percentage: number | null;
+            rangeStartLocator: {
+                [key: string]: unknown;
+            } | null;
+            rangeEndLocator: {
+                [key: string]: unknown;
+            } | null;
+            sampleFileId: string | null;
+            bookVersionId: string | null;
             needsRevalidation: boolean;
-            lastValidatedAt: Record<string, never> | null;
+            lastValidatedAt: string | null;
             /** @description Revision; 0 when not yet configured. */
             revision: number;
         };
@@ -2375,12 +2433,22 @@ export interface components {
             /** @description Required when mode is PERCENTAGE. */
             percentage?: number;
             /** @description Required when mode is RANGE (EPUB CFI locator). */
-            rangeStartLocator?: Record<string, never>;
+            rangeStartLocator?: {
+                [key: string]: unknown;
+            };
             /** @description Required when mode is RANGE. */
-            rangeEndLocator?: Record<string, never>;
-            /** @description Required when mode is SAMPLE_FILE. */
+            rangeEndLocator?: {
+                [key: string]: unknown;
+            };
+            /**
+             * Format: uuid
+             * @description Required when mode is SAMPLE_FILE.
+             */
             sampleFileId?: string;
-            /** @description Book version the preview is bound to. */
+            /**
+             * Format: uuid
+             * @description Book version the preview is bound to.
+             */
             bookVersionId?: string;
         };
         CreateUploadDto: {
@@ -2443,7 +2511,7 @@ export interface components {
             key: string;
             title: string;
             type: string;
-            collectionId: Record<string, never> | null;
+            collectionId: string | null;
             locale: string;
             status: string;
             visibility: string;
@@ -2471,7 +2539,10 @@ export interface components {
             title: string;
             /** @enum {string} */
             type: "FEATURED" | "EDITORS_PICK" | "COLLECTION" | "CUSTOM";
-            /** @description Required when type is COLLECTION; forbidden otherwise. */
+            /**
+             * Format: uuid
+             * @description Required when type is COLLECTION; forbidden otherwise.
+             */
             collectionId?: string;
             /** @default * */
             locale: string;
@@ -2487,7 +2558,9 @@ export interface components {
             status: "ACTIVE" | "INACTIVE" | "ARCHIVED";
             /** @default 0 */
             displayOrder: number;
-            config?: Record<string, never>;
+            config?: {
+                [key: string]: unknown;
+            };
         };
         HomeSectionBookDto: {
             bookId: string;
@@ -2498,7 +2571,7 @@ export interface components {
             key: string;
             title: string;
             type: string;
-            collectionId: Record<string, never> | null;
+            collectionId: string | null;
             locale: string;
             status: string;
             visibility: string;
@@ -2506,9 +2579,11 @@ export interface components {
             revision: number;
             createdAt: string;
             updatedAt: string;
-            config: Record<string, never>;
-            activatedAt: Record<string, never> | null;
-            deactivatedAt: Record<string, never> | null;
+            config: {
+                [key: string]: unknown;
+            };
+            activatedAt: string | null;
+            deactivatedAt: string | null;
             books: components["schemas"]["HomeSectionBookDto"][];
         };
         UpdateHomeSectionDto: {
@@ -2519,7 +2594,9 @@ export interface components {
             visibility?: "PUBLIC" | "AUTHENTICATED";
             displayOrder?: number;
             locale?: string;
-            config?: Record<string, never>;
+            config?: {
+                [key: string]: unknown;
+            };
         };
         SetHomeSectionBooksDto: {
             /** @description Ordered book ids. */
@@ -2529,10 +2606,10 @@ export interface components {
             id: string;
             name: string;
             slug: string;
-            description: Record<string, never> | null;
+            description: string | null;
             displayOrder: number;
             isActive: boolean;
-            archivedAt: Record<string, never> | null;
+            archivedAt: string | null;
             revision: number;
             createdAt: string;
             updatedAt: string;
@@ -2557,7 +2634,7 @@ export interface components {
         UpdateTaxonomyDto: {
             name?: string;
             /** @description Pass null to clear the description. */
-            description?: Record<string, never> | null;
+            description?: string | null;
             displayOrder?: number;
             /** @description Set false to archive, true to restore. */
             isActive?: boolean;
@@ -2565,12 +2642,12 @@ export interface components {
         PersonItemDto: {
             id: string;
             name: string;
-            sortName: Record<string, never> | null;
+            sortName: string | null;
             slug: string;
-            bio: Record<string, never> | null;
-            website: Record<string, never> | null;
+            bio: string | null;
+            website: string | null;
             isActive: boolean;
-            archivedAt: Record<string, never> | null;
+            archivedAt: string | null;
             revision: number;
             createdAt: string;
             updatedAt: string;
@@ -2596,11 +2673,11 @@ export interface components {
         UpdatePersonDto: {
             name?: string;
             /** @description Pass null to clear. */
-            sortName?: Record<string, never> | null;
+            sortName?: string | null;
             /** @description Pass null to clear. */
-            bio?: Record<string, never> | null;
+            bio?: string | null;
             /** @description Pass null to clear. */
-            website?: Record<string, never> | null;
+            website?: string | null;
             /** @description Set false to archive, true to restore. */
             isActive?: boolean;
         };
@@ -2608,10 +2685,10 @@ export interface components {
             id: string;
             code: string;
             name: string;
-            nativeName: Record<string, never> | null;
+            nativeName: string | null;
             displayOrder: number;
             isActive: boolean;
-            archivedAt: Record<string, never> | null;
+            archivedAt: string | null;
             revision: number;
             createdAt: string;
             updatedAt: string;
@@ -2642,7 +2719,7 @@ export interface components {
         UpdateLanguageDto: {
             name?: string;
             /** @description Pass null to clear. */
-            nativeName?: Record<string, never> | null;
+            nativeName?: string | null;
             displayOrder?: number;
             /** @description Set false to archive, true to restore. */
             isActive?: boolean;
@@ -2655,7 +2732,7 @@ export interface components {
             categoryId: string;
             userId: string;
             selectedText: string;
-            comment: Record<string, never> | null;
+            comment: string | null;
             submittedAt: string;
             revision: number;
         };
@@ -2666,11 +2743,11 @@ export interface components {
             hasNext: boolean;
         };
         FeedbackHistoryEntryDto: {
-            fromStatus: Record<string, never> | null;
+            fromStatus: string | null;
             toStatus: string;
             actorType: string;
-            note: Record<string, never> | null;
-            reason: Record<string, never> | null;
+            note: string | null;
+            reason: string | null;
             createdAt: string;
         };
         AcceptFeedbackDto: {
@@ -2682,7 +2759,10 @@ export interface components {
         };
         ResolveFeedbackDto: {
             resolutionNote?: string;
-            /** @description Book version that carries the fix. */
+            /**
+             * Format: uuid
+             * @description Book version that carries the fix.
+             */
             fixedInVersionId?: string;
         };
         FeedbackCategoryListResponseDto: {
@@ -2690,11 +2770,11 @@ export interface components {
         };
         UserSummaryDto: {
             id: string;
-            email: Record<string, never> | null;
-            displayName: Record<string, never> | null;
+            email: string | null;
+            displayName: string | null;
             status: string;
             emailVerified: boolean;
-            lastSeenAt: Record<string, never> | null;
+            lastSeenAt: string | null;
             createdAt: string;
         };
         UserListPageDto: {
@@ -2711,22 +2791,22 @@ export interface components {
             provider: string;
             issuer: string;
             subject: string;
-            emailSnapshot: Record<string, never> | null;
-            lastSyncedAt: Record<string, never> | null;
+            emailSnapshot: string | null;
+            lastSyncedAt: string | null;
         };
         UserDetailDto: {
             id: string;
-            email: Record<string, never> | null;
-            displayName: Record<string, never> | null;
+            email: string | null;
+            displayName: string | null;
             status: string;
             emailVerified: boolean;
-            lastSeenAt: Record<string, never> | null;
+            lastSeenAt: string | null;
             createdAt: string;
-            statusReason: Record<string, never> | null;
-            suspendedUntil: Record<string, never> | null;
-            adminNote: Record<string, never> | null;
-            onboardingCompletedAt: Record<string, never> | null;
-            preferencesConfiguredAt: Record<string, never> | null;
+            statusReason: string | null;
+            suspendedUntil: string | null;
+            adminNote: string | null;
+            onboardingCompletedAt: string | null;
+            preferencesConfiguredAt: string | null;
             isStaff: boolean;
             revision: number;
             updatedAt: string;
@@ -2744,13 +2824,13 @@ export interface components {
         AuditLogSummaryDto: {
             id: string;
             actorType: string;
-            actorUserId: Record<string, never> | null;
-            actorStaffProfileId: Record<string, never> | null;
+            actorUserId: string | null;
+            actorStaffProfileId: string | null;
             action: string;
             resourceType: string;
-            resourceId: Record<string, never> | null;
+            resourceId: string | null;
             outcome: string;
-            requestId: Record<string, never> | null;
+            requestId: string | null;
             createdAt: string;
         };
         AuditListPageDto: {
@@ -2766,17 +2846,19 @@ export interface components {
         AuditLogDetailDto: {
             id: string;
             actorType: string;
-            actorUserId: Record<string, never> | null;
-            actorStaffProfileId: Record<string, never> | null;
+            actorUserId: string | null;
+            actorStaffProfileId: string | null;
             action: string;
             resourceType: string;
-            resourceId: Record<string, never> | null;
+            resourceId: string | null;
             outcome: string;
-            requestId: Record<string, never> | null;
+            requestId: string | null;
             createdAt: string;
             beforeData: Record<string, never> | null;
             afterData: Record<string, never> | null;
-            metadata: Record<string, never>;
+            metadata: {
+                [key: string]: unknown;
+            };
         };
     };
     responses: never;
