@@ -54,7 +54,13 @@ export function LanguagesView() {
       {isLoading ? (
         <p className="text-sm text-neutral-500">Loading…</p>
       ) : error ? (
-        <p className="text-sm text-red-600">Failed to load languages.</p>
+        <p className="text-sm text-red-600">
+          Failed to load languages
+          {(error as { status?: number }).status
+            ? ` (${(error as { status?: number }).status})`
+            : ''}
+          : {(error as { message?: string }).message ?? 'Unknown error'}
+        </p>
       ) : (
         <Table>
           <THead>
@@ -68,7 +74,7 @@ export function LanguagesView() {
             </TR>
           </THead>
           <tbody>
-            {data?.data.map((lang) => (
+            {(data?.data ?? []).map((lang) => (
               <TR key={lang.id}>
                 <TD className="font-mono">{lang.code}</TD>
                 <TD>{lang.name}</TD>
@@ -102,7 +108,7 @@ export function LanguagesView() {
                 )}
               </TR>
             ))}
-            {data && data.data.length === 0 && (
+            {(data?.data.length ?? 0) === 0 && (
               <TR>
                 <TD
                   className="py-8 text-center text-neutral-500"
