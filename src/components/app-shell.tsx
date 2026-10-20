@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from 'react-oidc-context';
 import {
   BookOpen,
@@ -101,6 +101,7 @@ function Sidebar() {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const auth = useAuth();
+  const router = useRouter();
   const { isOnline } = useNetworkStatus();
   const email =
     (auth.user?.profile.email as string | undefined) ??
@@ -124,7 +125,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     }
     // Navigate away before React can re-render and trigger signinRedirect
     // in Protected. The root page handles the signed-out UI.
-    window.location.href = '/';
+    router.push('/');
   };
 
   return (

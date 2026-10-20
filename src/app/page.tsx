@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from 'react-oidc-context';
 import { Button } from '@/components/ui/button';
@@ -8,17 +8,16 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function Home() {
   const auth = useAuth();
-  const [justSignedOut, setJustSignedOut] = useState(false);
-
-  useEffect(() => {
+  const [justSignedOut] = useState(() => {
     if (typeof window !== 'undefined') {
       const flag = window.sessionStorage.getItem('boilab:just-signed-out');
       if (flag === 'true') {
         window.sessionStorage.removeItem('boilab:just-signed-out');
-        setJustSignedOut(true);
+        return true;
       }
     }
-  }, []);
+    return false;
+  });
 
   if (justSignedOut) {
     return (
