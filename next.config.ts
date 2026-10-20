@@ -51,6 +51,8 @@ const cognitoConnectSrc = [
   'https://cognito-idp.ap-south-1.amazonaws.com',
   // Cognito Hosted UI (login/authorize/logout)
   'https://boilab-dev-auth.auth.ap-south-1.amazoncognito.com',
+  // E2E stubbed storage presigned uploads (playwright page.route)
+  ...(isDev ? ['https://storage.test'] : []),
 ].join(' ');
 
 const scriptSrc = isDev
