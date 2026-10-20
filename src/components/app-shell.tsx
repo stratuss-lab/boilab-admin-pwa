@@ -18,6 +18,7 @@ import { Button } from '@/components/ui/button';
 import { InstallButton } from '@/components/pwa';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { OfflineBanner } from '@/components/ui/offline-banner';
+import { UpdateNotification } from '@/components/pwa';
 import { useNetworkStatus } from '@/lib/hooks/use-network-status';
 import { cn } from '@/lib/utils';
 import { env } from '@/config/env';
@@ -149,6 +150,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </header>
         <main className="min-w-0 flex-1 px-6 py-8">
           {!isOnline && <OfflineBanner />}
+          <UpdateNotification />
           <ErrorBoundary>{children}</ErrorBoundary>
         </main>
       </div>
