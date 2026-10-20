@@ -47,7 +47,7 @@ jobs:
       # The Playwright web server (see playwright.config.ts) starts the app with
       # its own test env; the backend API is stubbed and auth is injected.
       - run: npm run test:e2e
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: playwright-report
