@@ -20,6 +20,17 @@ export function initSentry() {
     environment: process.env.NEXT_PUBLIC_ENV ?? 'development',
     // Before sending, strip sensitive data
     beforeSend(event) {
+      // Remove any potential PII from breadcrumbs
+      if (event.breadcrumbs) {
+        event.breadcrumbs = event.breadcrumbs.map((b) => {
+          if (b.data && typeof b.data === 'object') {
+            const data = b.data as Record<string, unknown>;
+            delete data.url;
+            return b;
+          }
+          return b;
+        });
+      }
       return event;
     },
   });
@@ -48,7 +59,7 @@ export function captureMessage(
 ) {
   if (typeof window === 'undefined') return;
   Sentry.captureMessage(message, {
-    level: options?.level,
+    level: options?.level ?? 'error',
     tags: options?.tags,
   });
 }

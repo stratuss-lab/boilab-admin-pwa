@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import type { User } from 'oidc-client-ts';
-import { groupsFromUser, hasMinimumRole, highestRole } from './rbac';
+import {
+  groupsFromUser,
+  hasMinimumRole,
+  highestRole,
+  type StaffRole,
+} from '@/lib/auth/rbac';
 
 function userWithGroups(groups: unknown): User {
   return { profile: { 'cognito:groups': groups } } as unknown as User;
@@ -27,5 +32,22 @@ describe('rbac', () => {
     expect(hasMinimumRole(['REVIEWER'], 'EDITOR')).toBe(false);
     expect(hasMinimumRole(['SUPER_ADMIN'], 'SUPER_ADMIN')).toBe(true);
     expect(hasMinimumRole([], 'REVIEWER')).toBe(false);
+  });
+
+  it('treats unknown groups as not staff', () => {
+    const user = userWithGroups(['GUEST', 'CUSTOMER']);
+    expect(groupsFromUser(user)).toEqual([]);
+    expect(highestRole(groupsFromUser(user))).toBeNull();
+    expect(hasMinimumRole(groupsFromUser(user), 'REVIEWER')).toBe(false);
+  });
+
+  it('all staff roles rank correctly', () => {
+    const roles: StaffRole[] = ['REVIEWER', 'EDITOR', 'ADMIN', 'SUPER_ADMIN'];
+    for (let i = 0; i < roles.length; i++) {
+      for (let j = i + 1; j < roles.length; j++) {
+        expect(hasMinimumRole([roles[j]], roles[i])).toBe(true);
+        expect(hasMinimumRole([roles[i]], roles[j])).toBe(false);
+      }
+    }
   });
 });
